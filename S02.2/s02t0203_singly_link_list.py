@@ -1,9 +1,59 @@
 #importar clase main
 from s02t0201_linked_list import Node
 
-test_node=Node("prueba")
+#test_node=Node("prueba")
 
-print (f"valor del nodo:{test_node.data}")
+#Print (f"valor del nodo:{test_node.data}")
 
-if __name__=="__main__":
+#if __name__=="__main__":
+   # main()
+
+
+class SinglyLinkedList:
+    # constructor
+    def __init__(self):
+        self.head = None
+
+    # metodo de insercion
+    def append(self, data):
+        new_node = Node(data)
+
+        # si la lista esta vacia
+        # apuntamos el head al nuevo nodo
+        # que se creo
+        if not self.head:
+            self.head = new_node
+            return
+
+        # si la lista no esta vacia, hay
+        # que recorrer el nodo hasta el final
+        # estableciendo el nodo actual
+        current_node = self.head
+
+        while current_node.next:
+            current_node = current_node.next
+
+        # que hacemos ahora
+        current_node.next = new_node
+
+
+# 1 creo una funcion principal
+def main():
+    # creando instancia de una lista enlazada
+    my_list = SinglyLinkedList()
+
+    # agregando elementos a la lista
+    my_list.append(30)
+    my_list.append(59)
+    my_list.append(80)
+    my_list.append(100)
+
+    # recorrer la lista
+    for value in my_list.head.iter():
+        print(f"{value}")
+    
+
+
+# evaluo el valor de __name__
+if __name__ == "__main__":
     main()
