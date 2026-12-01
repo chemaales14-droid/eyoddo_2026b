@@ -1,15 +1,33 @@
-# importando clase Node
+#Importando clase Node
 from s02t0201_linked_list import Node
 
+# Definiendo la clase Node directamente
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
 
 class SinglyLinkedList:
-    # constructor
+
+    # Constructor
     def __init__(self):
         self.head = None
         self.tail = None
         self.size = 0
 
-    # metodo de insercion
+# Busqueda de datos en la lista
+    def search (self, data):
+        if not self.head:
+            return None
+
+        current = self.head
+        while current:
+            if current.data.lower() == data.lower():
+                return current.data
+            current = current.next
+        return None
+
+    # Metodo de insercion de nodo en la lista
     def append(self, data):
         new_node = Node(data)
 
@@ -104,7 +122,16 @@ def main():
 
     my_list.print_list()
 
+    print("\n--- probando la funcion de busqueda ---")
+    # Probando la funcion de busqueda dentro del scope correcto
+    data_to_search = ["sal", "pepper", "sugar"]
+    for data in data_to_search:
+        found_value = my_list.search(data)
+        if found_value:
+            print(f"👌Se encontro en la lista: {found_value}")
+        else:
+            print(f"⛔Elemento no encontrado: {data}")
 
-# evaluo el valor de __name__
+# Evaluo el valor de __name__
 if __name__ == "__main__":
     main()
